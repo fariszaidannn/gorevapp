@@ -1,13 +1,15 @@
 {
-  "name": "Kampüs Etkinlik",
-  "short_name": "Etkinlik",
+  "name": "GörevApp",
+  "short_name": "Görevler",
+  "description": "Günlük görevlerini ekleyip takip ettiğin yapılacaklar listesi",
+  "lang": "tr",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#1F4E79",
+  "theme_color": "#1E4A7A",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>GörevApp</title>
+    <!-- PWA: göreli yol (baştaki / yok), böylece /gorevapp/ altında da çalışır -->
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#1E4A7A" />
+    <meta name="description" content="Günlük görevlerini ekleyip takip ettiğin yapılacaklar listesi" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/gorevapp/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> Bu uygulamayı kullanmak için JavaScript'i açmanız gerekir. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+
+    <!-- Ek görev (D): service worker kaydı, çevrimdışı açılma için -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function (err) {
+            console.log("Service worker kaydı başarısız:", err);
+          });
+          // Sayfanın sonradan yüklediği JS parçalarını da önbelleğe alması için SW'ye bildir
+          navigator.serviceWorker.ready.then(function (reg) {
+            var dosyalar = performance.getEntriesByType("resource").map(function (e) {
+              return e.name;
+            });
+            reg.active.postMessage({ tip: "onbellege-al", dosyalar: dosyalar });
+          });
+        });
+      }
+    </script>
+  <script src="/gorevapp/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/gorevapp/_expo/static/js/web/__common-204eed6b6822896714fbedf328e84e97.js" defer></script><script src="/gorevapp/_expo/static/js/web/entry-ad974dea435a34859a9e10ec293618a5.js" defer></script>
+</body>
+</html>
