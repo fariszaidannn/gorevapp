@@ -1,6 +1,6 @@
 // GörevApp service worker: uygulamanın internet yokken de açılmasını sağlar.
 // Yeni sürüm yayınladığında eski önbelleğin silinmesi için bu sayıyı artır.
-const CACHE = "gorevapp-v1";
+const CACHE = "gorevapp-v2";
 
 // Her zaman önbelleğe alınacak sabit dosyalar (sw.js ile aynı klasöre göre)
 const SABIT_DOSYALAR = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "favicon.ico"];
