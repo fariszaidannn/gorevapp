@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="%LANG_ISO_CODE%">
+<html lang="tr">
   <head>
     <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>%WEB_TITLE%</title>
+    <!-- PWA: göreli yol (baştaki / yok), böylece /gorevapp/ altında da çalışır -->
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#1E4A7A" />
+    <meta name="description" content="Günlük görevlerini ekleyip takip ettiğin yapılacaklar listesi" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -24,14 +29,29 @@
       }
     </style>
   </head>
-<link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#1F4E79" />
-<meta name="description" content="Kampüsteki etkinlikleri listeleyen uygulama" />
-<link rel="apple-touch-icon" href="icon-192.png" />
+
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <noscript> Bu uygulamayı kullanmak için JavaScript'i açmanız gerekir. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
+
+    <!-- Ek görev (D): service worker kaydı, çevrimdışı açılma için -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function (err) {
+            console.log("Service worker kaydı başarısız:", err);
+          });
+          // Sayfanın sonradan yüklediği JS parçalarını da önbelleğe alması için SW'ye bildir
+          navigator.serviceWorker.ready.then(function (reg) {
+            var dosyalar = performance.getEntriesByType("resource").map(function (e) {
+              return e.name;
+            });
+            reg.active.postMessage({ tip: "onbellege-al", dosyalar: dosyalar });
+          });
+        });
+      }
+    </script>
   </body>
 </html>
